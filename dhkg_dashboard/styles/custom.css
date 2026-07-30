@@ -1,0 +1,541 @@
+/* B2C Intent Dashboard Custom Styles */
+
+/* ============================================
+   CSS Variables for Theme Colors
+   ============================================ */
+:root {
+    --primary-color: #4A90E2;
+    --primary-hover: #357ABD;
+    --background-primary: #FAFAFA;
+    --background-secondary: #FFFFFF;
+    --text-primary: #2D3748;
+    --text-secondary: #4A5568;
+    --border-color: #E2E8F0;
+    --border-hover: #CBD5E0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+:root {
+    color-scheme: light;
+}
+
+body,
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stSidebar"] {
+    color: var(--text-primary);
+    background-color: var(--background-primary);
+}
+
+.stApp {
+    background: linear-gradient(135deg, var(--background-primary) 0%, rgba(74, 144, 226, 0.02) 100%);
+}
+
+/* ============================================
+   Typography
+   ============================================ */
+h1 {
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+h2, h3, h4, h5, h6 {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.stMarkdown p,
+.stMarkdown h1,
+.stMarkdown h2,
+.stMarkdown h3,
+.stMarkdown h4,
+.stMarkdown h5,
+.stMarkdown h6,
+.stCaption,
+.stText,
+label,
+span,
+div,
+p {
+    color: var(--text-primary);
+}
+
+/* ============================================
+   Header & Toolbar
+   ============================================ */
+header,
+[data-testid="stHeader"],
+[data-testid="stToolbar"] {
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ============================================
+   Sidebar
+   ============================================ */
+[data-testid="stSidebar"] {
+    background-color: var(--background-secondary);
+    border-right: 1px solid var(--border-color);
+}
+
+/* ============================================
+   Metrics (KPI Cards)
+   ============================================ */
+[data-testid="metric-container"] {
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.05) 0%, var(--background-secondary) 100%);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-testid="metric-container"]:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+[data-testid="stMetricValue"],
+[data-testid="stMetricLabel"] {
+    color: var(--text-primary);
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+.stButton > button {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.stButton > button:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+    background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary-color) 100%);
+}
+
+.stDownloadButton > button {
+    background: linear-gradient(135deg, #6B46C1 0%, #8B5CF6 100%);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.stDownloadButton > button:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ============================================
+   Input Fields
+   ============================================ */
+.stTextInput > div > div > input,
+.stDateInput input,
+textarea.stTextArea {
+    color: var(--text-primary);
+    background-color: var(--background-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stTextInput > div > div > input:focus,
+.stDateInput input:focus,
+textarea.stTextArea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+    outline: none;
+}
+
+/* ============================================
+   BaseWeb Select/Dropdown Components
+   ============================================ */
+div[data-baseweb="select"] > div {
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.3s ease;
+}
+
+div[data-baseweb="select"] > div:hover {
+    border-color: var(--border-hover);
+}
+
+div[data-baseweb="select"] > div:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+/* BaseWeb Popover (Dropdown Menu Container) */
+div[data-baseweb="popover"] {
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+}
+
+/* BaseWeb Menu (Dropdown Options) */
+div[data-baseweb="menu"] {
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    padding: 4px 0;
+}
+
+/* Menu Options */
+div[data-baseweb="menu"] [role="option"],
+div[data-baseweb="menu"] li,
+div[role="listbox"] [role="option"] {
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+    padding: 8px 16px;
+    transition: background-color 0.2s ease;
+}
+
+div[data-baseweb="menu"] [role="option"]:hover,
+div[data-baseweb="menu"] li:hover,
+div[role="listbox"] [role="option"]:hover {
+    background-color: #F7FAFC;
+    color: var(--text-primary);
+}
+
+div[data-baseweb="menu"] [role="option"][aria-selected="true"],
+div[data-baseweb="menu"] li[aria-selected="true"] {
+    background-color: rgba(74, 144, 226, 0.1);
+    color: var(--primary-color);
+}
+
+/* Force all BaseWeb menu descendants to be light */
+div[data-baseweb="popover"] *,
+div[data-baseweb="menu"] * {
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+}
+
+/* ============================================
+   Date Picker Components
+   ============================================ */
+div[data-baseweb="datepicker"],
+div[data-baseweb="calendar"] {
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+}
+
+div[data-baseweb="calendar"] button,
+div[data-baseweb="calendar"] [role="row"] > div,
+div[data-baseweb="calendar"] [role="toolbar"],
+div[data-baseweb="calendar"] [data-baseweb="select"] > div {
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+}
+
+div[data-baseweb="datepicker"] *,
+div[data-baseweb="calendar"] * {
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+}
+
+/* Calendar day cells - fix white box and improve range visibility */
+div[data-baseweb="calendar"] [role="gridcell"],
+div[data-baseweb="calendar"] [role="gridcell"] > div {
+    background-color: transparent !important;
+    border: none !important;
+}
+
+div[data-baseweb="calendar"] [role="gridcell"] button,
+div[data-baseweb="calendar"] [role="button"],
+div[data-baseweb="calendar"] button {
+    background-color: transparent !important;
+    border: none !important;
+    color: var(--text-primary);
+    border-radius: var(--radius-sm);
+    transition: all 0.2s ease;
+    width: 100%;
+    height: 100%;
+}
+
+/* Remove white boxes - target all possible white background sources */
+div[data-baseweb="calendar"] [role="gridcell"] > div,
+div[data-baseweb="calendar"] [role="gridcell"] > div > div {
+    background-color: transparent !important;
+}
+
+/* Selected start/end dates - make them clearly visible */
+div[data-baseweb="calendar"] [role="gridcell"] button[aria-selected="true"],
+div[data-baseweb="calendar"] [role="button"][aria-selected="true"],
+div[data-baseweb="calendar"] button[aria-selected="true"] {
+    background-color: var(--primary-color) !important;
+    background: var(--primary-color) !important;
+    color: white !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 6px rgba(74, 144, 226, 0.4) !important;
+    border-radius: 50% !important;
+}
+
+/* Dates in the selected range (between start and end) - highlight with light blue */
+div[data-baseweb="calendar"] [role="gridcell"][aria-selected="range"] button,
+div[data-baseweb="calendar"] [role="gridcell"][data-highlighted="true"] button,
+div[data-baseweb="calendar"] [role="gridcell"][data-in-range="true"] button {
+    background-color: rgba(74, 144, 226, 0.2) !important;
+    background: rgba(74, 144, 226, 0.2) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Alternative selector for range dates - BaseWeb might use different attributes */
+div[data-baseweb="calendar"] [role="gridcell"]:not([aria-selected="true"]) button[data-in-range="true"],
+div[data-baseweb="calendar"] [role="gridcell"] button[data-range="true"] {
+    background-color: rgba(74, 144, 226, 0.15) !important;
+    background: rgba(74, 144, 226, 0.15) !important;
+}
+
+/* Hover state for calendar days */
+div[data-baseweb="calendar"] [role="gridcell"] button:hover:not([aria-selected="true"]),
+div[data-baseweb="calendar"] [role="button"]:hover:not([aria-selected="true"]),
+div[data-baseweb="calendar"] button:hover:not([aria-selected="true"]) {
+    background-color: rgba(74, 144, 226, 0.1) !important;
+    color: var(--text-primary);
+}
+
+/* Remove white background boxes from calendar cells and rows */
+div[data-baseweb="calendar"] [role="row"],
+div[data-baseweb="calendar"] [role="row"] > div {
+    background-color: transparent !important;
+}
+
+/* Today indicator */
+div[data-baseweb="calendar"] [role="gridcell"] button[data-today="true"]:not([aria-selected="true"]),
+div[data-baseweb="calendar"] button[data-today="true"]:not([aria-selected="true"]) {
+    border: 2px solid var(--primary-color) !important;
+    background-color: transparent !important;
+    background: transparent !important;
+}
+
+div[data-baseweb="calendar"] [role="gridcell"] button[data-today="true"][aria-selected="true"],
+div[data-baseweb="calendar"] button[data-today="true"][aria-selected="true"] {
+    border: 2px solid white !important;
+    background-color: var(--primary-color) !important;
+    background: var(--primary-color) !important;
+}
+
+/* Override any white backgrounds that might appear */
+div[data-baseweb="calendar"] [role="gridcell"] * {
+    background-color: transparent !important;
+}
+
+div[data-baseweb="calendar"] [role="gridcell"] button[aria-selected="true"] *,
+div[data-baseweb="calendar"] button[aria-selected="true"] * {
+    background-color: transparent !important;
+    color: white !important;
+}
+
+/* ============================================
+   Modals and Dialogs
+   ============================================ */
+[data-testid="stModal"],
+[data-testid="stModal"] > div,
+div[role="dialog"],
+div[role="dialog"] > div {
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+}
+
+[data-testid="stModal"] *,
+div[role="dialog"] * {
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+}
+
+/* BaseWeb Modal and Drawer */
+div[data-baseweb="modal"],
+div[data-baseweb="drawer"] {
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+}
+
+div[data-baseweb="modal"] *,
+div[data-baseweb="drawer"] * {
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+}
+
+/* BaseWeb Layer (Overlay Container) */
+div[data-baseweb="layer"] {
+    background-color: rgba(250, 250, 250, 0.8);
+    backdrop-filter: blur(4px);
+}
+
+/* Settings Modal Specific */
+section[data-testid="stSidebar"] [data-testid="stModal"],
+section[data-testid="stSidebar"] [data-testid="stModal"] > div {
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+}
+
+section[data-testid="stSidebar"] [data-testid="stModal"] * {
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+}
+
+/* ============================================
+   BaseWeb Component Overrides
+   ============================================ */
+/* All BaseWeb components - ensure light theme */
+[class*="baseweb"]:not([class*="layer"]),
+[class*="BaseWeb"]:not([class*="layer"]),
+[data-baseweb]:not([data-baseweb="layer"]) {
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+}
+
+/* Interactive BaseWeb components with borders */
+div[data-baseweb="select"] > div:first-child,
+button[data-baseweb="button"],
+input[data-baseweb="input"] {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+}
+
+[class*="baseweb"] *,
+[class*="BaseWeb"] *,
+[data-baseweb] * {
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+}
+
+/* Override BaseWeb theme CSS variables */
+* {
+    --baseweb-theme-colors-backgroundPrimary: var(--background-secondary);
+    --baseweb-theme-colors-backgroundSecondary: #F7FAFC;
+    --baseweb-theme-colors-contentPrimary: var(--text-primary);
+    --baseweb-theme-colors-contentSecondary: var(--text-secondary);
+}
+
+/* ============================================
+   Alerts and Messages
+   ============================================ */
+.stInfo {
+    background-color: rgba(74, 144, 226, 0.1);
+    border-left: 4px solid var(--primary-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+}
+
+.stSuccess {
+    background-color: rgba(72, 187, 120, 0.1);
+    border-left: 4px solid #48BB78;
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+}
+
+.stWarning {
+    background-color: rgba(237, 137, 54, 0.1);
+    border-left: 4px solid #ED8936;
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+}
+
+.stError {
+    background-color: rgba(245, 101, 101, 0.1);
+    border-left: 4px solid #F56565;
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+}
+
+/* ============================================
+   Charts and Visualizations
+   ============================================ */
+.js-plotly-plot {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+
+.js-plotly-plot:hover {
+    box-shadow: var(--shadow-md);
+}
+
+/* ============================================
+   Dividers
+   ============================================ */
+hr,
+.stDivider {
+    margin: 2rem 0;
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--border-color) 50%, transparent 100%);
+}
+
+/* ============================================
+   Loading Spinner
+   ============================================ */
+.stSpinner > div {
+    border-top-color: var(--primary-color);
+}
+
+/* ============================================
+   Tooltips
+   ============================================ */
+div[data-baseweb="tooltip"] {
+    background-color: rgba(45, 55, 72, 0.95);
+    color: white;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    padding: 8px 12px;
+    box-shadow: var(--shadow-lg);
+}
+
+/* ============================================
+   Progress Bar
+   ============================================ */
+.stProgress .st-bo {
+    background-color: var(--primary-color);
+}
+
+/* ============================================
+   Responsive Adjustments
+   ============================================ */
+@media (max-width: 768px) {
+    .main .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    [data-testid="metric-container"] {
+        margin-bottom: 1rem;
+    }
+}
+

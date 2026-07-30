@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  dhkg_dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dhkg_dashboard
+    restart: unless-stopped
+    ports:
+      - "8506:8506"
+    volumes:
+      - ./users.db:/app/users.db
+    environment:
+      - PYTHONUNBUFFERED=1
